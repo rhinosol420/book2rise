@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book2Rise | Discover Amazing Books</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Books Section */
+        .books-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .book-cover {
+            height: 320px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fallback-cover {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3498db;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .book-info {
+            padding: 20px;
+        }
+
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .book-author {
+            color: #e74c3c;
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        /* Top Selling Badge */
+        .top-selling-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 3px 8px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 60px 0;
+            background-color: white;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .linktree-button {
+            display: inline-block;
+            background-color: #2c3e50;
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.2);
+        }
+
+        .linktree-button:hover {
+            background-color: #1a252f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(44, 62, 80, 0.3);
+        }
+
+        .linktree-button i {
+            margin-right: 8px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .instagram .contact-icon {
+            color: #E4405F;
+            background-color: rgba(228, 64, 95, 0.1);
+        }
+
+        .email .contact-icon {
+            color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .contact-value {
+            color: #7f8c8d;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background-color: white;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: #3498db;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .contact-info {
+                gap: 30px;
+            }
+            
+            .linktree-button {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .books-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5IawpED9INWhVuJnlULCfXuMlpsvCLkjeV8hrDNGqkw&s=10" alt="Book2Rise Logo">
+                <div class="logo-text">Book2Rise</div>
+            </div>
+            <p class="tagline">We help you find amazing books</p>
+        </div>
+    </header>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Top Selling Books</h2>
+                <p>Discover our curated selection of transformative books</p>
+            </div>
+            
+            <div class="books-grid">
+                <!-- Book 1 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC3AZX2fbJqjKGa0VBJ20Kjd7oiH-kuo8bGAzkIeXKfY-9RDoHuk4YPEQ&s=10" alt="Rich Routine by Steve Houghton" onerror="showFallback(this, 'Rich Routine')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Rich Routine</h3>
+                        <p class="book-author">Steve Houghton</p>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9QDuzigYyk33HKbd-EgrvTOe6b_MiUDaYZD4hOpfF2A&s=10" alt="Control Your Emotions by Patrick King" onerror="showFallback(this, 'Control Your Emotions')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Control Your Emotions</h3>
+                        <p class="book-author">Patrick King</p>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwK3rCeWmK3gNgpJFYs3UH283eJ6E4AQFIv2Z5BHslmg&s=10" alt="Jagannath by Padhi" onerror="showFallback(this, 'Jagannath')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Jagannath</h3>
+                        <p class="book-author">Padhi</p>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ75s22jdrqgP80YKrQjQXZ9QgotVek9Yn51X75Y-3S1w&s=10" alt="Master Your Dopamine by Nick Trenton" onerror="showFallback(this, 'Master Your Dopamine')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">Master Your Dopamine</h3>
+                        <p class="book-author">Nick Trenton</p>
+                    </div>
+                </div>
+                
+                <!-- Book 5 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8n5XgJdl9k3MOgSoGT6Sz_x3Ubw6TvhV-X-x4Z1jGkw&s=10" alt="From Zero to Millionaire by Nicolas Berube" onerror="showFallback(this, 'From Zero to Millionaire')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">From Zero to Millionaire</h3>
+                        <p class="book-author">Nicolas Berube</p>
+                    </div>
+                </div>
+                
+                <!-- Book 6 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTH-JRVk6u6NEMKGgGCyNzcfmtOuSOCStRMsN1q9kwQg&s=10" alt="The Gita for Gen Z by Rania Send" onerror="showFallback(this, 'The Gita for Gen Z')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">The Gita for Gen Z</h3>
+                        <p class="book-author">Rania Send</p>
+                    </div>
+                </div>
+                
+                <!-- Book 7 -->
+                <div class="book-card">
+                    <div class="top-selling-badge">TOP SELLING</div>
+                    <div class="book-cover">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTH71qghL2iUGnxMTTdpEne-GKyr6tFDzK7x5N940lx_g&s=10" alt="The Let Them Theory by Mel Robbins" onerror="showFallback(this, 'The Let Them Theory')">
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">The Let Them Theory</h3>
+                        <p class="book-author">Mel Robbins</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Find More Amazing Books</h2>
+                
+                <a href="https://linktr.ee/book2rise" class="linktree-button" target="_blank">
+                    <i class="fas fa-link"></i> Visit Our Linktree
+                </a>
+                
+                <div class="contact-info">
+                    <div class="contact-item instagram">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-label">Instagram</div>
+                        <div class="contact-value">@book2rise</div>
+                    </div>
+                    
+                    <div class="contact-item email">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">hello@book2rise.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Book2Rise. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://linktr.ee/book2rise" target="_blank">Linktree</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Handle image loading errors
+        function showFallback(imgElement, bookTitle) {
+            imgElement.style.display = 'none';
+            const parent = imgElement.parentElement;
+            parent.innerHTML = `<div class="fallback-cover">${bookTitle}</div>`;
+        }
+        
+        // Apply fallback to all images on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.book-cover img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    const bookTitle = this.alt || this.parentElement.nextElementSibling.querySelector('.book-title').textContent;
+                    showFallback(this, bookTitle);
+                });
+                
+                // Check if image is already broken
+                if (img.complete && img.naturalHeight === 0) {
+                    const bookTitle = img.alt || img.parentElement.nextElementSibling.querySelector('.book-title').textContent;
+                    showFallback(img, bookTitle);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
